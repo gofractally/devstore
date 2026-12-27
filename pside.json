@@ -1,0 +1,43 @@
+{
+  "name": "Dev Store",
+  "format": "units-v1",
+  "entry": "ui/main.ts",
+  "web": {},
+  "units": [
+    {
+      "name": "catalog",
+      "root": "rust/catalog",
+      "role": "service",
+      "dependencies": [
+        "psio",
+        "psibase",
+        "psibase_service",
+        "psibase_macros",
+        "serde",
+        "psibase_user_workspace_hack"
+      ]
+    },
+    {
+      "name": "reader",
+      "root": "rust/reader",
+      "role": "query",
+      "dependencies": [
+        "catalog",
+        "psio",
+        "psibase",
+        "psibase_service",
+        "serde",
+        "psibase_user_workspace_hack"
+      ]
+    },
+    {
+      "name": "catalog-client",
+      "root": "rust/client",
+      "role": "plugin",
+      "dependencies": [
+        "psio",
+        "psibase_client_plugin"
+      ]
+    }
+  ]
+}

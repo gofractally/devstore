@@ -1,0 +1,18 @@
+account = "devstore"
+
+[service]
+source = "rust/catalog"
+
+[query]
+source = "rust/reader"
+
+[plugin]
+source = "rust/client"
+
+[pages]
+source = "site"
+entry = "ui/main.ts"
+
+[pages.policy]
+style-src = "'self'"
+frame-src = "'none'"

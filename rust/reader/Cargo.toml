@@ -1,0 +1,16 @@
+[package]
+name = "reader"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+catalog = { path = "../catalog" }
+psio = "*"
+psibase = "*"
+psibase_service = "*"
+serde = "*"

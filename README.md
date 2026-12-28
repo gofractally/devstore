@@ -2,28 +2,24 @@
 
 An independent PsiSDK catalog for source projects. Publish a pinned folder from Files, a full GitHub commit, or both. Opening a project in PsiDE starts a review. The reader decides whether to fork, build or deploy. App Store distribution is a separate decision.
 
-## Try it
+## Build and verify
 
-Open this directory in PsiDE or use an SDK matching pside.lock.
+Download [PsiSDK](https://github.com/gofractally/psisdk#standalone-sdk) for macOS or Linux and put `psidk` on your PATH. Run these commands from a clean checkout. The first build fetches the pinned compiler inputs identified by [pside.lock](pside.lock). Later builds and verification work offline.
 
 ```sh
-clpsi pside test . --browser webkit
-clpsi pside test . --browser chromium
-clpsi pside build . --out ../devstore-release --profile release
-clpsi pside verify ../devstore-release
+psidk build . --out ../devstore-release --profile release
+psidk verify ../devstore-release --report json
 ```
 
-Choose **Build & run in Home** in the Mac editor to install the site, plugin, service and query service on your personal chain. Leave the listing box clear for direct access by account. Publishing the source is a separate action. Deploying this app alone creates an empty catalog.
+Check that verification reports `verified`. The report identifies the SDK, the source snapshot and the rebuilt files. The catalog uses the original named service layout. A chain requiring a code map and adjacent service schemas needs a separate migration before deployment.
+
+To work in the local PsiDE editor, run `psidk web` after the first build and open this folder. The units profile uses [site/index.html](site/index.html) and [ui/main.ts](ui/main.ts). To prepare an offline installation in advance, run `psidk install --sdk units --dest ../sdk` and use `../sdk/psidk` for the commands above.
+
 
 ## Publish a project
 
 1. Review a clean source folder containing pside.json, psibase.json, the lock, source, assets and tests. Remove credentials, hidden files, links, dependencies and build output. Keep it under 4,096 files and 32 MiB. Only share material you have permission to distribute.
-2. Compute the PsiDE source fingerprint. From a matching SDK directory, run the following command with the source directory as its final argument.
-
-```sh
-node --input-type=module -e 'import {readTree} from "./host.mjs"; import {fingerprint} from "./files.mjs"; console.log(await fingerprint(await readTree(process.argv[1])))' /path/to/clean/source
-```
-
+2. Build and verify the exact source folder as described above. Use the `source` fingerprint from the verification report for the catalog entry. Keep the source folder unchanged between verification and upload.
 3. Upload the clean folder to Files. Keep that content available. Copy its folder CID. Optionally provide a GitHub owner/repo and full commit ID. A Git-only entry opens the pinned revision on GitHub. For the in-app fork flow, include the Files folder.
 4. Sign in through Home. Choose **Publish source**. Review the public metadata, folder CID and fingerprint and authorize the transaction. A new edition always has a new ID. **Revision details** shows the full references and lets the publisher withdraw that entry.
 

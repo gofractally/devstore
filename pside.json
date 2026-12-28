@@ -13,8 +13,7 @@
         "psibase",
         "psibase_service",
         "psibase_macros",
-        "serde",
-        "psibase_user_workspace_hack"
+        "serde"
       ]
     },
     {
@@ -26,8 +25,7 @@
         "psio",
         "psibase",
         "psibase_service",
-        "serde",
-        "psibase_user_workspace_hack"
+        "serde"
       ]
     },
     {

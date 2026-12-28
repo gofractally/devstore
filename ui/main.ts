@@ -137,7 +137,7 @@ function view(plugin:Plugin) {
     load(0);
 }
 if(!onlyInHome()){
-    const plugin=clientPlugin<Methods,Record<string,never>>({transport:"pssz",bytes:"binary"});
+    const plugin=clientPlugin<Methods,Record<string,never>>();
     void account.ready;
     void dock.ready.then(hello=>{
         if(!hello?.supervisor)throw Error("Open Dev Store in Home to browse this network.");

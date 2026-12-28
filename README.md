@@ -11,7 +11,7 @@ psidk build . --out ../devstore-release --profile release
 psidk verify ../devstore-release --report json
 ```
 
-Check that verification reports `verified`. The report identifies the SDK, the source snapshot and the rebuilt files. The catalog uses the original named service layout. A chain requiring a code map and adjacent service schemas needs a separate migration before deployment.
+Check that verification reports `verified`. The report identifies the SDK, the source snapshot and the rebuilt files. The SDK writes a Psibase application folder. The code map in `psibase.json` assigns `server/devstore.wasm` to the primary account and `server/devstore-query.wasm` to `+1`. Each has its own adjacent `.schema.json` file. Build for the account where you plan to deploy.
 
 To work in the local PsiDE editor, run `psidk web` after the first build and open this folder. The units profile uses [site/index.html](site/index.html) and [ui/main.ts](ui/main.ts). To prepare an offline installation in advance, run `psidk install --sdk units --dest ../sdk` and use `../sdk/psidk` for the commands above.
 

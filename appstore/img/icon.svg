@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dev Store">
+  <rect width="120" height="120" fill="#152f34"/>
+  <path d="m21 40 39-21 39 21-39 21z" fill="#b3f8d1"/>
+  <path d="m21 48 35 19v36L21 83z" fill="#59c4ab"/>
+  <path d="M99 48 64 67v36l35-20z" fill="#ffce70"/>
+  <path d="m47 35-9 5 9 5m26-10 9 5-9 5m-9-14-8 18" fill="none" stroke="#152f34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

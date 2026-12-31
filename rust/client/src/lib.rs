@@ -1,4 +1,6 @@
-use psibase_client_plugin::{self as pcp, envelope, host, live::Live, Error, Result};
+use psibase_client_plugin::{
+    self as pcp, envelope, host, live::Live, method, Error, MethodNumber, Result,
+};
 use psio::to_pssz;
 
 // Use the same bounded argument layout as the consensus action. A plain
@@ -38,14 +40,19 @@ fn own() -> Result<()> {
     }
     Ok(())
 }
-async fn act(method: &str, data: Vec<u8>) -> Result<String> {
+async fn act(method: MethodNumber, data: Vec<u8>) -> Result<String> {
     own()?;
     if host::user().is_empty() {
         return Err(Error::new("Sign in through Home first"));
     }
     let mut tx = host::transaction();
     tx.add(method, data);
-    Ok(tx.submit().await?.id)
+    Ok(tx
+        .submit()
+        .await?
+        .id
+        .map(psio::to_hex_lower)
+        .unwrap_or_default())
 }
 struct Catalog;
 impl api::ApiHandler for Catalog {
@@ -112,7 +119,7 @@ impl api::ApiHandler for Catalog {
         digest: Vec<u8>,
     ) -> Result<String> {
         act(
-            "publish",
+            method!("publish"),
             to_pssz(&actions::args::publish {
                 project,
                 version,
@@ -128,10 +135,14 @@ impl api::ApiHandler for Catalog {
         .await
     }
     async fn withdraw(&self, id: u32) -> Result<String> {
-        act("withdraw", to_pssz(&actions::args::withdraw { id })).await
+        act(
+            method!("withdraw"),
+            to_pssz(&actions::args::withdraw { id }),
+        )
+        .await
     }
 }
 pcp::export! {
-    contract: 2, interfaces:[api::api::Tag],tables:[],
+    contract: 4, interfaces:[api::api::Tag],tables:[],
     dispatch: |m: pcp::Incoming| async move {api::api_dispatch(&Catalog,&m.method,&m.body).await},
 }
